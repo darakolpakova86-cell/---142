@@ -2,35 +2,37 @@
 #include <stdlib.h>
 
 /**
- * @brief Проверяет правильность ввода
+ * @brief Выполняет ввод числа
+ * @param name название переменной
+ * @param value адрес переменной
+ * @return 1, если ввод выполнен успешно
+ */
+int getValue(const char *name, double *value);
+
+/**
+ * @brief Проверяет правильность введённых значений
  */
 void checkValues(const double a, const double b, const double c);
 
-/**
- * @brief Выполняет преобразование чисел
- */
-void process(double *a, double *b, double *c);
-
 int main()
 {
-    double a, b, c;
+    double a = 0.0;
+    double b = 0.0;
+    double c = 0.0;
 
-    printf("Enter a: ");
-    if (scanf("%lf", &a) != 1)
+    if (!getValue("a", &a))
     {
         printf("Error: incorrect input");
         return 1;
     }
 
-    printf("Enter b: ");
-    if (scanf("%lf", &b) != 1)
+    if (!getValue("b", &b))
     {
         printf("Error: incorrect input");
         return 1;
     }
 
-    printf("Enter c: ");
-    if (scanf("%lf", &c) != 1)
+    if (!getValue("c", &c))
     {
         printf("Error: incorrect input");
         return 1;
@@ -61,6 +63,13 @@ int main()
     printf("c = %lf\n", c);
 
     return 0;
+}
+
+int getValue(const char *name, double *value)
+{
+    printf("Enter %s: ", name);
+
+    return scanf("%lf", value) == 1;
 }
 
 void checkValues(const double a, const double b, const double c)
