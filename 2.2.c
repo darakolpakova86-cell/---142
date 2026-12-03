@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <float.h>
 
 /**
  * @brief Проверяет допустимость значения
@@ -21,7 +22,7 @@ double f(const double x);
  */
 int main()
 {
-    double x;
+    double x = 0.0;
 
     printf("Enter x: ");
 
@@ -40,7 +41,7 @@ int main()
 
 void checkValues(const double x)
 {
-    if (x > 2 && fabs(cos(x)) < 1e-12)
+    if (x > 2 && fabs(cos(x)) < DBL_EPSILON)
     {
         printf("Error: tangent is undefined");
         exit(1);
