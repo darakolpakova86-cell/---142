@@ -6,10 +6,9 @@
 
 /**
  * @brief Считывает с клавиатуры вещественное число
- * @param message сообщение для пользователя
  * @return Считанное значение
  */
-double getValue(const char *message);
+double getValue();
 
 /**
  * @brief Проверяет, является ли шаг положительным
@@ -25,13 +24,13 @@ void checkStep(const double step);
 void checkSegment(const double xbegin, const double xend);
 
 /**
- * @brief Проверяет, находится ли точка вне области определения функции
+ * @brief Проверяет, находится ли точка вне определения функции
  * @param x значение аргумента
  */
 bool isOOF(const double x);
 
 /**
- * @brief Вычисляет значение функции
+ * @brief Вычисляет значение функции по заданной формуле
  * @param x значение аргумента
  * @return рассчитанное значение функции
  */
@@ -39,13 +38,13 @@ double getY(const double x);
 
 /**
  * @brief Точка входа в программу
- * @return 0, если программа выполнена корректно
+ * @return возвращает 0, если программа выполнена корректно
  */
-int main(void)
+int main()
 {
-    double xbegin = getValue("Введите начало: ");
-    double xend = getValue("Введите конец: ");
-    double step = getValue("Введите шаг: ");
+    double xbegin = getValue();
+    double xend = getValue();
+    double step = getValue();
 
     checkStep(step);
     checkSegment(xbegin, xend);
@@ -65,11 +64,9 @@ int main(void)
     return 0;
 }
 
-double getValue(const char *message)
+double getValue()
 {
     double value = 0;
-
-    printf("%s", message);
 
     if (scanf("%lf", &value) != 1)
     {
