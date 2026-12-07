@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -8,7 +7,7 @@
  * @brief Считывает с клавиатуры вещественное число
  * @return Считанное значение
  */
-double getValue();
+double getValue(const char message[]);
 
 /**
  * @brief Проверяет, является ли шаг положительным
@@ -24,12 +23,6 @@ void checkStep(const double step);
 void checkSegment(const double xbegin, const double xend);
 
 /**
- * @brief Проверяет, находится ли точка вне определения функции
- * @param x значение аргумента
- */
-bool isOOF(const double x);
-
-/**
  * @brief Вычисляет значение функции по заданной формуле
  * @param x значение аргумента
  * @return рассчитанное значение функции
@@ -42,31 +35,26 @@ double getY(const double x);
  */
 int main()
 {
-    double xbegin = getValue();
-    double xend = getValue();
-    double step = getValue();
+    double xbegin = getValue("Введите начало: ");
+    double xend = getValue("Введите конец: ");
+    double step = getValue("Введите шаг: ");
 
     checkStep(step);
     checkSegment(xbegin, xend);
 
-    for (double x = xbegin; x <= xend + step / 2; x += step)
+    for (double x = xbegin; x <= xend + step / 2.0; x += step)
     {
-        if (!isOOF(x))
-        {
-            printf("x = %lf, y = %lf\n", x, getY(x));
-        }
-        else
-        {
-            printf("x = %lf, y is not define\n", x);
-        }
+        printf("x = %lf, y = %lf\n", x, getY(x));
     }
 
     return 0;
 }
 
-double getValue()
+double getValue(const char message[])
 {
     double value = 0;
+
+    printf("%s", message);
 
     if (scanf("%lf", &value) != 1)
     {
@@ -95,12 +83,7 @@ void checkSegment(const double xbegin, const double xend)
     }
 }
 
-bool isOOF(const double x)
-{
-    return false;
-}
-
 double getY(const double x)
 {
-    return cos(x) - exp(-pow(x, 2) / 2) + x - 1;
+    return cos(x) - exp(-pow(x, 2) / 2.0) + x - 1;
 }
