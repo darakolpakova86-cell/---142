@@ -86,4 +86,5 @@ void checkValues(const double a, const double b, const double c)
         printf("Error: incorrect values");
         exit(1);
     }
+    }
 }
