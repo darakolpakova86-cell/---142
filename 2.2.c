@@ -62,4 +62,5 @@ double f(const double x, const double a)
     {
         return sin(x) * a;
     }
+    }
 }
