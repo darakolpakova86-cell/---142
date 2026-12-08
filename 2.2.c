@@ -1,3 +1,5 @@
+#define _USE_MATH_DEFINES
+
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
@@ -6,15 +8,17 @@
 /**
  * @brief Проверяет допустимость значения
  * @param x значение x
+ * @param a значение a
  */
-void checkValues(const double x);
+void checkValues(const double x, const double a);
 
 /**
  * @brief Вычисляет значение заданной функции
  * @param x значение x
+ * @param a значение a
  * @return значение функции
  */
-double f(const double x);
+double f(const double x, const double a);
 
 /**
  * @brief Точка входа в программу
@@ -23,6 +27,7 @@ double f(const double x);
 int main()
 {
     double x = 0.0;
+    const double a = 2.0;
 
     printf("Enter x: ");
 
@@ -32,26 +37,24 @@ int main()
         return 1;
     }
 
-    checkValues(x);
+    checkValues(x, a);
 
-    printf("y = %lf\n", f(x));
+    printf("y = %lf\n", f(x, a));
 
     return 0;
 }
 
-void checkValues(const double x)
+void checkValues(const double x, const double a)
 {
-    if (x > 2 && fabs(cos(x)) < DBL_EPSILON)
+    if (x > a && fabs(cos(x)) < DBL_EPSILON)
     {
         printf("Error: tangent is undefined");
         exit(1);
     }
 }
 
-double f(const double x)
+double f(const double x, const double a)
 {
-    const double a = 2.0;
-
     if (x > a)
     {
         return tan(x) + M_PI / 3.0;
