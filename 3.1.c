@@ -5,6 +5,7 @@
 
 /**
  * @brief Считывает с клавиатуры вещественное число
+ * @param message сообщение для ввода
  * @return Считанное значение
  */
 double getValue(const char message[]);
@@ -42,7 +43,7 @@ int main()
     checkStep(step);
     checkSegment(xbegin, xend);
 
-    for (double x = xbegin; x <= xend + step / 2.0; x += step)
+    for (double x = xbegin; x <= xend; x += step)
     {
         printf("x = %lf, y = %lf\n", x, getY(x));
     }
