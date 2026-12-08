@@ -57,7 +57,7 @@ int main()
 
     printf("     x          y          S\n");
 
-    for (double x = xbegin; x <= xend + step / 2.0; x += step)
+    for (double x = xbegin; x <= xend; x += step)
     {
         if (fabs(x - 1.0) < 1e-10)
         {
