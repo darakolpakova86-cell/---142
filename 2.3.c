@@ -5,15 +5,22 @@
  * @brief Выполняет ввод числа
  * @param name название переменной
  * @param value адрес переменной
- * @return 1, если ввод выполнен успешно
+ * @return 1, если ввод выполнен успешно, 0 при ошибке ввода
  */
 int getValue(const char *name, double *value);
 
 /**
  * @brief Проверяет правильность введённых значений
+ * @param a первое число
+ * @param b второе число
+ * @param c третье число
  */
 void checkValues(const double a, const double b, const double c);
 
+/**
+ * @brief Точка входа в программу
+ * @return 0, если программа выполнена корректно
+ */
 int main()
 {
     double a = 0.0;
