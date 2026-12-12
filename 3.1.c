@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <math.h>
+#include <float.h>
 
 /**
  * @brief Считывает с клавиатуры вещественное число
@@ -43,7 +44,7 @@ int main()
     checkStep(step);
     checkSegment(xbegin, xend);
 
-    for (double x = xbegin; x <= xend; x += step)
+    for (double x = xbegin; x <= xend + DBL_EPSILON; x += step)
     {
         printf("x = %lf, y = %lf\n", x, getY(x));
     }
