@@ -27,21 +27,9 @@ int main()
     double b = 0.0;
     double c = 0.0;
 
-    if (!getValue("a", &a))
+    if (!getValue("a", &a) || !getValue("b", &b) || !getValue("c", &c))
     {
-        printf("Error: incorrect input");
-        return 1;
-    }
-
-    if (!getValue("b", &b))
-    {
-        printf("Error: incorrect input");
-        return 1;
-    }
-
-    if (!getValue("c", &c))
-    {
-        printf("Error: incorrect input");
+        printf("Error: incorrect input\n");
         return 1;
     }
 
@@ -83,8 +71,7 @@ void checkValues(const double a, const double b, const double c)
 {
     if (a != a || b != b || c != c)
     {
-        printf("Error: incorrect values");
+        printf("Error: incorrect values\n");
         exit(1);
-    }
     }
 }
