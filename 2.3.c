@@ -7,7 +7,7 @@
  * @param value адрес переменной
  * @return 1, если ввод выполнен успешно, 0 при ошибке ввода
  */
-int getValue(const char *name, double *value);
+int getValue(const char *const name, double *const value);
 
 /**
  * @brief Проверяет правильность введённых значений
@@ -60,7 +60,7 @@ int main()
     return 0;
 }
 
-int getValue(const char *name, double *value)
+int getValue(const char *const name, double *const value)
 {
     printf("Enter %s: ", name);
 
@@ -74,4 +74,5 @@ void checkValues(const double a, const double b, const double c)
         printf("Error: incorrect values\n");
         exit(1);
     }
+}
 }
