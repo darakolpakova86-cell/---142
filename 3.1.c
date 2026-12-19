@@ -6,7 +6,7 @@
 
 /**
  * @brief Считывает с клавиатуры вещественное число
- * @param message сообщение для ввода
+ * @param message сообщение для ввода (не должно быть NULL)
  * @return Считанное значение
  */
 double getValue(const char message[]);
@@ -54,6 +54,12 @@ int main()
 
 double getValue(const char message[])
 {
+    if (message == NULL)
+    {
+        printf("Ошибка, передан пустой указатель\n");
+        exit(1);
+    }
+
     double value = 0;
 
     printf("%s", message);
